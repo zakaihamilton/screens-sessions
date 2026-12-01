@@ -184,7 +184,9 @@ function validateScannedFile(
   }
 
   const privacyWarning =
-    file.name.toLowerCase().includes('private') || file.name.includes('פרטי')
+    file.name.toLowerCase().includes('private') ||
+    file.name.includes('פרטי') ||
+    file.name.includes('מנהלים')
       ? 'file name is marked as private'
       : null;
 
