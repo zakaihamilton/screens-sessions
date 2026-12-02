@@ -1,6 +1,6 @@
 'use server';
 
-import { getDropboxTokenForSync } from './dropbox'; // Import the token helper
+import { getAccessToken } from './lib/dropbox-client';
 
 const SYNC_URL = process.env.SYNC_API_URL;
 const SYNC_SECRET = process.env.SYNC_API_SECRET;
@@ -12,7 +12,7 @@ export async function startFullSyncProcess() {
     if (!SYNC_URL) throw new Error('SYNC_API_URL is not defined.');
 
     // 1. Get the fresh Dropbox Access Token
-    const dbToken = await getDropboxTokenForSync();
+    const dbToken = await getAccessToken();
 
     // 2. URL Sanitization
     let sanitizedUrl = SYNC_URL.trim();

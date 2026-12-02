@@ -106,7 +106,7 @@ export async function pollBatchMove(startResult, token) {
       return check.entries;
     }
     if (check['.tag'] === 'failed') {
-      throw new Error(`Batch Job Failed: ${check.toString()}`);
+      throw new Error(`Batch Job Failed: ${JSON.stringify(check)}`);
     }
   }
 
