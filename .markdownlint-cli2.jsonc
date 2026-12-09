@@ -10,6 +10,8 @@
     ".turbo",
     ".git",
     ".repnix",
-    "generated"
+    ".repnix/**",
+    "generated",
+    "AGENTS.md"
   ]
 }
